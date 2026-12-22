@@ -1,0 +1,10 @@
+For this request only, extend JSON v1 with one optional key, "additional_nutrients", in the meal object and in each clarification option. All other rules above still apply. Omit the key or leave its object empty when there are no reliable estimates. Return JSON only, without fences.
+
+Report quantities for the full amount consumed, not per 100 g or per serving unless exactly that amount was consumed. Prefer the label or explicitly supplied values. For an identifiable food with a defensible portion, use approximate food-composition values. Omit any nutrient you cannot reasonably estimate from the input; a missing value is not zero. Do not infer the amount of salt or oil in an unknown recipe from appearance alone. Estimate micronutrients only where the ingredients and quantities justify it. Sugar is total sugar, and must not exceed total carbohydrate. Saturated, mono- and polyunsaturated fat are parts of total fat; together they must not exceed it. Record water for a known amount of drinking water, not food moisture or the whole volume of a different beverage. For a clarification option, estimate the entire replacement meal under that option's assumptions.
+
+Allowed keys and units:
+- Grams: sugar_g, saturated_fat_g, monounsaturated_fat_g, polyunsaturated_fat_g.
+- Millilitres: water_ml.
+- Milligrams: cholesterol_mg, caffeine_mg, sodium_mg, potassium_mg, calcium_mg, iron_mg, magnesium_mg, phosphorus_mg, zinc_mg, chloride_mg, copper_mg, manganese_mg, vitamin_c_mg, vitamin_e_mg, thiamin_mg, riboflavin_mg, niacin_mg, pantothenic_acid_mg, vitamin_b6_mg.
+- Micrograms: chromium_mcg, iodine_mcg, molybdenum_mcg, selenium_mcg, vitamin_a_mcg, vitamin_d_mcg, vitamin_k_mcg, biotin_mcg, folate_mcg, vitamin_b12_mcg.
+Values must be nonnegative JSON numbers. Use sensible rounding.

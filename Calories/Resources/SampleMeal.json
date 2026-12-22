@@ -1,0 +1,1 @@
+{"schema_version":1,"status":"ok","meal":{"name":"Chicken with rice","summary":"One plate: about 150 g cooked chicken, 200 g rice, vegetables and a little oil.","calories":720,"protein_g":48,"fat_g":24,"carbs_g":78,"fiber_g":6,"components":["Chicken","Rice","Vegetables","Oil"],"confidence":"medium","calorie_range":{"min":610,"max":840},"clarification":null},"reason":null}

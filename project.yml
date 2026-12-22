@@ -1,0 +1,120 @@
+name: Calories
+options:
+  bundleIdPrefix: org.example
+  deploymentTarget:
+    iOS: "26.0"
+  xcodeVersion: "26.0"
+  developmentLanguage: en
+  knownRegions: [en]
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    TARGETED_DEVICE_FAMILY: "1"
+    GENERATE_INFOPLIST_FILE: YES
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "253"
+targets:
+  Calories:
+    type: application
+    platform: iOS
+    sources:
+      - path: Calories
+        excludes:
+          - AppIcon.icon
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.example.mealdiary
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_KEY_CFBundleDisplayName: "Nom!"
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.healthcare-fitness
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+      configs:
+        Debug:
+          # Xcode 27 beta can overwrite the App Intents link dependencies with
+          # the preview dylib's dependencies on incremental resource builds.
+          # Keep app code in the executable so action metadata is preserved.
+          ENABLE_DEBUG_DYLIB: NO
+    entitlements:
+      path: Calories/Calories.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+    info:
+      path: Calories/Info.plist
+      properties:
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSSupportsLiveActivities: YES
+        ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: Take a photo of your meal for nutrition analysis.
+        NSMicrophoneUsageDescription: Dictate a meal description with the microphone.
+        NSSpeechRecognitionUsageDescription: Use Apple Speech Recognition to turn your spoken meal description into editable text.
+        NSHealthShareUsageDescription: "Nom! saves nutrition to Apple Health with your permission. It doesn’t read your Health data."
+        NSHealthUpdateUsageDescription: Save the nutrition from your Nom! diary to Apple Health.
+        CFBundleURLTypes:
+          - CFBundleURLName: org.example.mealdiary
+            CFBundleURLSchemes: [mealdiary-example]
+    dependencies:
+      - sdk: AppIntents.framework
+      - sdk: SwiftData.framework
+      - sdk: HealthKit.framework
+      - sdk: Speech.framework
+      - sdk: ActivityKit.framework
+      - target: CaloriesActivity
+  CaloriesActivity:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: CaloriesActivity
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.example.mealdiary.activity
+        INFOPLIST_KEY_CFBundleDisplayName: "Nom!"
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+      configs:
+        Debug:
+          # The widget now exports its close action too; preserve its metadata.
+          ENABLE_DEBUG_DYLIB: NO
+    info:
+      path: CaloriesActivity/Info.plist
+      properties:
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: ActivityKit.framework
+      - sdk: AppIntents.framework
+  CaloriesTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/CaloriesTests
+    dependencies:
+      - target: Calories
+  CaloriesUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: Tests/CaloriesUITests
+    dependencies:
+      - target: Calories
+schemes:
+  Calories:
+    build:
+      targets:
+        Calories: all
+    test:
+      targets:
+        - CaloriesTests
+        - CaloriesUITests
+      gatherCoverageData: true
